@@ -1,0 +1,216 @@
+<!doctype html><meta charset="utf-8">
+<title>1996 - The Party Mix</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; color: #fff; color-scheme: dark; font: 16px/1.35 system-ui, sans-serif; background: linear-gradient(#220e46, #6e1478) fixed }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 20px; max-width: 1700px; margin: auto; padding: 20px }
+h1 { margin: 0 0 12px; font: 900 32px/1 Impact, "Arial Black", sans-serif; color: #ffe128 }
+#screen { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 10px; overflow: hidden }
+iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+#shield { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border-radius: 0; background: none center/cover }
+#shield span { display: none; padding: 14px 26px; border-radius: 14px; font-size: 40px; background: #000a }
+.paused #shield span { display: inline-block }
+.open #shield { pointer-events: none }
+nav { display: flex; align-items: center; gap: 8px; margin-top: 12px }
+nav b { flex: 1; text-align: center }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: 8px; background: #ffffff1f }
+button:hover { background-color: #ffffff3d }
+#shield:hover { background-color: transparent }
+button:focus-visible { outline: 3px solid #ffe128; outline-offset: -3px }
+button:disabled { opacity: .35; cursor: default }
+nav button { padding: 11px 15px }
+.open #drive { background: #a80f7c }
+ol { list-style: none; margin: 0; padding: 0 6px 0 0; height: calc(100vh - 40px); overflow: auto }
+li button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px; margin-bottom: 5px; text-align: left; background: #0003 }
+li img { width: 96px; height: 54px; border-radius: 5px; object-fit: cover; flex: none }
+time { display: block; font-size: 13px; color: #ffb3ec; font-variant-numeric: tabular-nums }
+[aria-current] { background: #a80f7c !important }
+
+@media (max-width: 900px) {
+  main { display: block; padding: 0 }
+  h1 { padding: 14px 12px 0 }
+  section { position: sticky; top: 0; z-index: 1; padding-bottom: 10px; background: #2b1050 }
+  #screen { border-radius: 0 }
+  nav { padding: 0 8px; gap: 6px }
+  nav button { padding: 10px }
+  ol { height: auto; padding: 10px }
+}
+
+main:fullscreen { display: block; max-width: none; padding: 0; background: #000 }
+:fullscreen section { position: static; padding: 0 }
+:fullscreen h1 { display: none }
+:fullscreen #screen { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0 }
+:fullscreen nav, :fullscreen ol { position: absolute; left: 0; right: 0; z-index: 2; transition: opacity .25s }
+:fullscreen nav { bottom: 172px; margin: 0; padding: 60px 24px 12px; background: linear-gradient(#0000, #000c) }
+:fullscreen nav b { font-size: 24px }
+:fullscreen ol { bottom: 0; display: flex; gap: 10px; height: 172px; padding: 4px 24px 14px; background: #000c }
+:fullscreen li button { flex-direction: column; align-items: flex-start; gap: 4px; width: 164px; height: 148px; margin: 0; overflow: hidden; background: #ffffff1a }
+:fullscreen li img { display: block; width: 152px; height: 86px }
+:fullscreen li button span { display: block; font-size: 13px }
+:fullscreen.idle { cursor: none }
+:fullscreen.idle nav, :fullscreen.idle ol { opacity: 0; pointer-events: none }
+/* Drive's own bar sits at the bottom, so ours moves out of its way */
+:fullscreen.open nav { top: 0; bottom: auto; padding: 12px 24px; background: #000c }
+:fullscreen.open ol { display: none }
+</style>
+<main class="paused">
+<section>
+<h1>1996 - The Party Mix</h1>
+<div id="screen"><button id="shield" aria-label="Play or pause"><span>▶&#xFE0E;</span></button></div>
+<nav>
+<button id="prev" aria-label="Previous song" title="Previous song (←)">⏮&#xFE0E;</button>
+<button id="next" aria-label="Next song" title="Next song (→)">⏭&#xFE0E;</button>
+<b id="now" aria-live="polite"></b>
+<button id="drive" aria-pressed="false" title="Quality, volume, or if the video did not start">⚙&#xFE0E; Player</button>
+<button id="full" aria-label="Full screen" title="Full screen (F)">⛶</button>
+</nav>
+</section>
+<ol>
+<li><button data-t="0"><img src="img/cover.jpg" alt="" loading="lazy"><span><time>00:00</time>Intro</span></button></li>
+<li><button data-t="18"><img src="img/01.jpg" alt="" loading="lazy"><span><time>00:18</time>Peter Andre - Flava</span></button></li>
+<li><button data-t="110"><img src="img/02.jpg" alt="" loading="lazy"><span><time>01:50</time>2Pac ft. Dr. Dre - California Love</span></button></li>
+<li><button data-t="184"><img src="img/03.jpg" alt="" loading="lazy"><span><time>03:04</time>George Michael - Fastlove</span></button></li>
+<li><button data-t="219"><img src="img/04.jpg" alt="" loading="lazy"><span><time>03:39</time>Spice Girls - Say You&#x27;ll Be There</span></button></li>
+<li><button data-t="270"><img src="img/05.jpg" alt="" loading="lazy"><span><time>04:30</time>Fugees - Killing Me Softly</span></button></li>
+<li><button data-t="327"><img src="img/06.jpg" alt="" loading="lazy"><span><time>05:27</time>Toni Braxton - Un-Break My Heart</span></button></li>
+<li><button data-t="383"><img src="img/07.jpg" alt="" loading="lazy"><span><time>06:23</time>Robert Miles - One &amp; One</span></button></li>
+<li><button data-t="428"><img src="img/08.jpg" alt="" loading="lazy"><span><time>07:08</time>Deep Zone - It&#x27;s Gonna Be Alright</span></button></li>
+<li><button data-t="461"><img src="img/09.jpg" alt="" loading="lazy"><span><time>07:41</time>The Prodigy - Firestarter</span></button></li>
+<li><button data-t="502"><img src="img/10.jpg" alt="" loading="lazy"><span><time>08:22</time>DJ Dado - X-Files Theme</span></button></li>
+<li><button data-t="558"><img src="img/11.jpg" alt="" loading="lazy"><span><time>09:18</time>David Bowie &amp; Pet Shop Boys - Hallo Spaceboy</span></button></li>
+<li><button data-t="615"><img src="img/12.jpg" alt="" loading="lazy"><span><time>10:15</time>Faithless - Insomnia</span></button></li>
+<li><button data-t="674"><img src="img/13.jpg" alt="" loading="lazy"><span><time>11:14</time>Robert Miles - Children</span></button></li>
+<li><button data-t="730"><img src="img/14.jpg" alt="" loading="lazy"><span><time>12:10</time>Michael Jackson - Earth Song</span></button></li>
+<li><button data-t="787"><img src="img/15.jpg" alt="" loading="lazy"><span><time>13:07</time>Neneh Cherry - Woman</span></button></li>
+<li><button data-t="840"><img src="img/16.jpg" alt="" loading="lazy"><span><time>14:00</time>Garbage - Stupid Girl</span></button></li>
+<li><button data-t="902"><img src="img/17.jpg" alt="" loading="lazy"><span><time>15:02</time>No Mercy - Where Do You Go</span></button></li>
+<li><button data-t="966"><img src="img/18.jpg" alt="" loading="lazy"><span><time>16:06</time>Madonna - You Must Love Me</span></button></li>
+<li><button data-t="1021"><img src="img/19.jpg" alt="" loading="lazy"><span><time>17:01</time>Take That - How Deep Is Your Love</span></button></li>
+<li><button data-t="1094"><img src="img/20.jpg" alt="" loading="lazy"><span><time>18:14</time>Bette Midler - To Deserve You</span></button></li>
+<li><button data-t="1158"><img src="img/21.jpg" alt="" loading="lazy"><span><time>19:18</time>Donna Lewis - I Love You Always Forever</span></button></li>
+<li><button data-t="1240"><img src="img/22.jpg" alt="" loading="lazy"><span><time>20:40</time>Peter Andre - Mysterious Girl</span></button></li>
+<li><button data-t="1319"><img src="img/23.jpg" alt="" loading="lazy"><span><time>21:59</time>Mr. President - Coco Jamboo</span></button></li>
+<li><button data-t="1394"><img src="img/24.jpg" alt="" loading="lazy"><span><time>23:14</time>Carrapicho - Tic, Tic Tac</span></button></li>
+<li><button data-t="1467"><img src="img/25.jpg" alt="" loading="lazy"><span><time>24:27</time>Los del Río - Macarena</span></button></li>
+<li><button data-t="1534"><img src="img/26.jpg" alt="" loading="lazy"><span><time>25:34</time>Backstreet Boys - We&#x27;ve Got It Goin&#x27; On</span></button></li>
+<li><button data-t="1603"><img src="img/27.jpg" alt="" loading="lazy"><span><time>26:43</time>Deep Blue Something - Breakfast At Tiffany&#x27;s</span></button></li>
+<li><button data-t="1667"><img src="img/28.jpg" alt="" loading="lazy"><span><time>27:47</time>Spice Girls - Wannabe</span></button></li>
+<li><button data-t="1742"><img src="img/29.jpg" alt="" loading="lazy"><span><time>29:02</time>Dana International - Maganuna</span></button></li>
+<li><button data-t="1819"><img src="img/30.jpg" alt="" loading="lazy"><span><time>30:19</time>Jamiroquai - Virtual Insanity</span></button></li>
+<li><button data-t="1884"><img src="img/31.jpg" alt="" loading="lazy"><span><time>31:24</time>Fugees - Fu-Gee-La</span></button></li>
+<li><button data-t="1960"><img src="img/32.jpg" alt="" loading="lazy"><span><time>32:40</time>Adam Clayton &amp; Larry Mullen - Theme from Mission: Impossible</span></button></li>
+<li><button data-t="2025"><img src="img/33.jpg" alt="" loading="lazy"><span><time>33:45</time>Fugees - Ready Or Not</span></button></li>
+<li><button data-t="2101"><img src="img/34.jpg" alt="" loading="lazy"><span><time>35:01</time>Nas ft. Lauryn Hill - If I Ruled The World</span></button></li>
+<li><button data-t="2180"><img src="img/35.jpg" alt="" loading="lazy"><span><time>36:20</time>Eric Clapton - Change The World</span></button></li>
+<li><button data-t="2258"><img src="img/36.jpg" alt="" loading="lazy"><span><time>37:38</time>Pet Shop Boys - Se A Vida É</span></button></li>
+<li><button data-t="2334"><img src="img/37.jpg" alt="" loading="lazy"><span><time>38:54</time>Garbage - Milk</span></button></li>
+<li><button data-t="2410"><img src="img/38.jpg" alt="" loading="lazy"><span><time>40:10</time>Fools Garden - Lemon Tree</span></button></li>
+<li><button data-t="2478"><img src="img/39.jpg" alt="" loading="lazy"><span><time>41:18</time>Oasis - Wonderwall</span></button></li>
+<li><button data-t="2552"><img src="img/40.jpg" alt="" loading="lazy"><span><time>42:32</time>Alanis Morissette - Ironic</span></button></li>
+<li><button data-t="2626"><img src="img/41.jpg" alt="" loading="lazy"><span><time>43:46</time>Alanis Morissette - You Learn</span></button></li>
+<li><button data-t="2697"><img src="img/42.jpg" alt="" loading="lazy"><span><time>44:57</time>Alanis Morissette - Head Over Feet</span></button></li>
+<li><button data-t="2769"><img src="img/43.jpg" alt="" loading="lazy"><span><time>46:09</time>East 17 &amp; Gabrielle - If You Ever</span></button></li>
+<li><button data-t="2838"><img src="img/44.jpg" alt="" loading="lazy"><span><time>47:18</time>Mariah Carey &amp; Boyz II Men - One Sweet Day</span></button></li>
+<li><button data-t="2916"><img src="img/45.jpg" alt="" loading="lazy"><span><time>48:36</time>George Michael - Jesus To A Child</span></button></li>
+<li><button data-t="2988"><img src="img/46.jpg" alt="" loading="lazy"><span><time>49:48</time>Boyzone - Words</span></button></li>
+<li><button data-t="3060"><img src="img/47.jpg" alt="" loading="lazy"><span><time>51:00</time>No Doubt - Don&#x27;t Speak</span></button></li>
+<li><button data-t="3140"><img src="img/48.jpg" alt="" loading="lazy"><span><time>52:20</time>Joan Osborne - One Of Us</span></button></li>
+<li><button data-t="3214"><img src="img/49.jpg" alt="" loading="lazy"><span><time>53:34</time>Oasis - Don&#x27;t Look Back In Anger</span></button></li>
+<li><button data-t="3283"><img src="img/50.jpg" alt="" loading="lazy"><span><time>54:43</time>Céline Dion - It&#x27;s All Coming Back To Me Now</span></button></li>
+<li><button data-t="3340"><img src="img/cover.jpg" alt="" loading="lazy"><span><time>55:40</time>Finale: Everything Comes Back</span></button></li>
+</ol>
+</main>
+<script>
+const SRC = "https://drive.google.com/file/d/17r7KaD6pN2NdqXWCnqkIfHanYx_VsnRU/preview?autoplay=1&t="
+const END = 3424, LAG = 800
+// Drive's player tells the page nothing, so the page keeps its own clock and covers the player: every play, pause and jump goes through here.
+// shortcut: the clock is off by however long buffering takes; exact only with a <video> on a file host
+const $ = id => document.getElementById(id), main = document.querySelector("main"), list = document.querySelector("ol")
+const songs = [...list.querySelectorAll("button")], start = songs.map(b => +b.dataset.t)
+const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent) || /iPhone|iPad/.test(navigator.userAgent)
+let at = -1, pos = 0, since = 0, frame = null, idle
+
+const time = () => since ? pos + Math.max(0, Date.now() - since) / 1000 : pos
+
+function show(i) {
+  if (i === at) return
+  songs[at]?.removeAttribute("aria-current")
+  at = i
+  const b = songs[i], r = b.getBoundingClientRect(), l = list.getBoundingClientRect()
+  b.setAttribute("aria-current", "true")
+  $("now").textContent = b.querySelector("span").lastChild.textContent
+  $("prev").disabled = i === 0
+  $("next").disabled = i === songs.length - 1
+  list.scrollBy({ left: r.left - l.left - (l.width - r.width) / 2, top: r.top - l.top - (l.height - r.height) / 2, behavior: "smooth" })
+}
+function open(on) {
+  main.classList.toggle("open", on)
+  $("drive").setAttribute("aria-pressed", on)
+  if (!on) window.focus()
+}
+function play(t) {
+  stop(t)
+  main.classList.remove("paused")
+  $("shield").style.backgroundImage = ""
+  const f = frame = document.createElement("iframe")
+  f.allow = "autoplay; fullscreen"
+  f.title = "1996 - The Party Mix"
+  f.src = SRC + Math.floor(t)
+  f.onload = () => { if (f === frame && !safari) since = Date.now() + LAG }
+  $("screen").prepend(f)
+  open(safari)          // Safari wants a tap inside the player itself
+}
+function stop(t = time()) {
+  pos = t
+  since = 0
+  frame?.remove()
+  frame = null
+  open(false)
+  main.classList.add("paused")
+  $("shield").style.backgroundImage = `url(${songs[Math.max(at, 0)].querySelector("img").src})`
+}
+const go = i => { if (songs[i]) { show(i); play(start[i]) } }
+const toggle = () => frame ? stop() : play(pos)
+const full = () => document.fullscreenElement ? document.exitFullscreen() : main.requestFullscreen?.()
+function wake() {
+  main.classList.remove("idle")
+  clearTimeout(idle)
+  idle = setTimeout(() => main.classList.add("idle"), 3000)
+}
+
+songs.forEach((b, i) => b.onclick = () => go(i))
+$("prev").onclick = () => go(at - 1)
+$("next").onclick = () => go(at + 1)
+$("shield").onclick = toggle
+$("full").onclick = full
+$("full").hidden = !document.fullscreenEnabled
+$("drive").onclick = () => { if (!frame) play(pos); open(!main.classList.contains("open")) }
+main.addEventListener("click", e => { if (e.detail) document.activeElement.blur() })   // so Space means play/pause, not "press that button again"
+for (const e of ["pointermove", "pointerdown", "keydown"]) document.addEventListener(e, wake)
+list.addEventListener("scroll", wake)
+document.addEventListener("fullscreenchange", () => { wake(); const i = at; at = -1; show(i) })
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.key === "ArrowRight") go(at + 1)
+  else if (e.key === "ArrowLeft") go(at - 1)
+  else if (e.key === " " && e.target.tagName !== "BUTTON") toggle()
+  else if (e.key === "f") full()
+  else return
+  e.preventDefault()
+})
+window.addEventListener("blur", () => setTimeout(() => {
+  if (!frame || since || document.activeElement !== frame) return
+  since = Date.now() + 1000
+  open(false)
+}))
+setInterval(() => {
+  if (!since) return
+  const t = time()
+  if (t >= END) { show(0); stop(0) }
+  else show(start.findLastIndex(s => s <= t))
+}, 500)
+show(0)
+stop(0)
+</script>
