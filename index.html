@@ -21,7 +21,7 @@ button:hover { background-color: #ffffff3d }
 button:focus-visible { outline: 3px solid #ffe128; outline-offset: -3px }
 button:disabled { opacity: .35; cursor: default }
 nav button { padding: 11px 15px }
-.open #drive { background: #a80f7c }
+#drive[aria-pressed=true] { background: #a80f7c }
 ol { list-style: none; margin: 0; padding: 0 6px 0 0; height: calc(100vh - 40px); overflow: auto }
 li button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px; margin-bottom: 5px; text-align: left; background: #0003 }
 li img { width: 96px; height: 54px; border-radius: 5px; object-fit: cover; flex: none }
@@ -63,7 +63,7 @@ main:fullscreen { display: block; max-width: none; padding: 0; background: #000 
 <button id="prev" aria-label="Previous song" title="Previous song (←)">⏮&#xFE0E;</button>
 <button id="next" aria-label="Next song" title="Next song (→)">⏭&#xFE0E;</button>
 <b id="now" aria-live="polite"></b>
-<button id="drive" aria-pressed="false" title="Quality, volume, or if the video did not start">⚙&#xFE0E; Player</button>
+<button id="drive" aria-pressed="true" title="Quality, volume, or if the video did not start">⚙&#xFE0E; Player</button>
 <button id="full" aria-label="Full screen" title="Full screen (F)">⛶</button>
 </nav>
 </section>
@@ -130,7 +130,7 @@ const END = 3424, LAG = 800
 const $ = id => document.getElementById(id), main = document.querySelector("main"), list = document.querySelector("ol")
 const songs = [...list.querySelectorAll("button")], start = songs.map(b => +b.dataset.t)
 const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent) || /iPhone|iPad/.test(navigator.userAgent)
-let at = -1, pos = 0, since = 0, frame = null, idle
+let at = -1, pos = 0, since = 0, frame = null, idle, controls = true   // controls: Drive's own buttons are reachable (the Player button)
 
 const time = () => since ? pos + Math.max(0, Date.now() - since) / 1000 : pos
 
@@ -146,8 +146,9 @@ function show(i) {
   list.scrollBy({ left: r.left - l.left - (l.width - r.width) / 2, top: r.top - l.top - (l.height - r.height) / 2, behavior: "smooth" })
 }
 function open(on) {
-  main.classList.toggle("open", on)
+  controls = on
   $("drive").setAttribute("aria-pressed", on)
+  main.classList.toggle("open", on && !!frame)
   if (!on) window.focus()
 }
 function play(t) {
@@ -160,14 +161,14 @@ function play(t) {
   f.src = SRC + Math.floor(t)
   f.onload = () => { if (f === frame && !safari) since = Date.now() + LAG }
   $("screen").prepend(f)
-  open(safari)          // Safari wants a tap inside the player itself
+  open(controls || safari)          // Safari wants a tap inside the player itself
 }
 function stop(t = time()) {
   pos = t
   since = 0
   frame?.remove()
   frame = null
-  open(false)
+  open(controls)
   main.classList.add("paused")
   $("shield").style.backgroundImage = `url(${songs[Math.max(at, 0)].querySelector("img").src})`
 }
@@ -186,11 +187,12 @@ $("next").onclick = () => go(at + 1)
 $("shield").onclick = toggle
 $("full").onclick = full
 $("full").hidden = !document.fullscreenEnabled
-$("drive").onclick = () => { if (!frame) play(pos); open(!main.classList.contains("open")) }
+$("drive").onclick = () => { if (!frame) { open(true); play(pos) } else open(!controls) }
 main.addEventListener("click", e => { if (e.detail) document.activeElement.blur() })   // so Space means play/pause, not "press that button again"
 for (const e of ["pointermove", "pointerdown", "keydown"]) document.addEventListener(e, wake)
 list.addEventListener("scroll", wake)
-document.addEventListener("fullscreenchange", () => { wake(); const i = at; at = -1; show(i) })
+$("screen").addEventListener("mouseleave", () => window.focus())     // so the arrow keys work again after using Drive's buttons
+document.addEventListener("fullscreenchange", () => { open(!document.fullscreenElement); wake(); const i = at; at = -1; show(i) })
 document.addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return
   if (e.key === "ArrowRight") go(at + 1)
@@ -203,7 +205,6 @@ document.addEventListener("keydown", e => {
 window.addEventListener("blur", () => setTimeout(() => {
   if (!frame || since || document.activeElement !== frame) return
   since = Date.now() + 1000
-  open(false)
 }))
 setInterval(() => {
   if (!since) return
